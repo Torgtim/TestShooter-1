@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test Shooter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="The arena"></canvas>
+<div id="hud" hidden>
+  <ol id="scores" aria-label="Scores"></ol>
+  <p id="ping"></p>
+  <p id="down" role="status" hidden>You are down. Back in a moment.</p>
+</div>
+<main id="menu">
+  <form id="start">
+    <h1>Test Shooter</h1>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="20" autocomplete="nickname">
+    <button>Play</button>
+    <p>WASD to move, mouse to aim, click to fire. On a phone, left thumb moves and right thumb fires.</p>
+  </form>
+</main>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>

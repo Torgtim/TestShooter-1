@@ -1,0 +1,31 @@
+/* Hallmark · shape: app screen · genre: playful · theme: Hum · nav: none · signature: the arena · states: menu, playing, down · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a test game kept plain on purpose */
+:root {
+  --floor: oklch(94.5% 0.018 95); --grid: oklch(91% 0.022 95); --wall: oklch(29% 0.014 255);
+  --ink: oklch(20% 0.014 255); --muted: oklch(47% 0.014 255); --card: oklch(98.8% 0.007 95); --edge: oklch(83% 0.04 88);
+  --me: oklch(87% 0.175 96); --me-deep: oklch(72% 0.16 92); --person: oklch(62% 0.16 250); --bot: oklch(70% 0.2 22);
+  --bullet: oklch(20% 0.014 255); --health: oklch(82% 0.15 152); --focus: oklch(50% 0.17 250);
+  --face: "Chillax", ui-rounded, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; overflow-x: clip; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 500 1rem/1.5 var(--face); }
+[hidden] { display: none !important; }
+#game { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; touch-action: none; user-select: none; cursor: crosshair; }
+#hud { position: fixed; inset: 0; pointer-events: none; padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left)); }
+#scores { list-style: none; margin: 0; padding: 8px 14px; inline-size: 12rem; border-radius: 16px; background: var(--card); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+#scores li { display: flex; justify-content: space-between; gap: 12px; }
+#scores .mine { font-weight: 600; text-decoration: underline; text-decoration-color: var(--me-deep); text-decoration-thickness: 3px; }
+#ping { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; margin: 0; padding: 2px 10px; border-radius: 12px; background: var(--card); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+#ping:empty { display: none; }
+#down { position: absolute; inset-block-start: 40%; inset-inline: 0; margin-inline: auto; inline-size: fit-content; padding: 12px 20px; border-radius: 16px; background: var(--card); font-weight: 600; }
+#menu { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+form { inline-size: min(100%, 24rem); display: grid; gap: 12px; padding: 24px; border-radius: 24px; background: var(--card); }
+h1 { margin: 0; font-size: 2.074rem; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: break-word; min-width: 0; }
+label { font-weight: 600; } form p { margin: 4px 0 0; color: var(--muted); font-size: 0.875rem; }
+input { block-size: 48px; padding: 0 14px; border: 1px solid var(--muted); border-radius: 14px; background: var(--card); color: inherit; font: inherit; }
+button { min-block-size: 48px; border: 0; border-radius: 16px; background: var(--me); color: var(--ink); box-shadow: 0 5px 0 var(--me-deep); font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { box-shadow: 0 6px 0 var(--me-deep); }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--me-deep); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 40rem) { #scores { inline-size: 8.5rem; padding: 4px 10px; font-size: 0.75rem; opacity: 0.7; } }
